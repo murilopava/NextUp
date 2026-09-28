@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id  String  @id @default(cuid())
+  nome String 
+  usuario String @unique
+  senha String
+  xp Int @default(0)
+  nivel Int @default(1)
+
+  chamados QueueEntry[] @relation("ChamadoPor")
+  finalizados QueueEntry[] @relation("FinalizadoPor")
+}
+
+enum StatusFila {
+  PENDENTE
+  CHAMADO
+  FINALIZADO
+}
+
+model QueueEntry {
+  id String @id @default(cuid())
+  fornecedor String 
+  horarioChegada DateTime @default(now())
+  status StatusFila @default(PENDENTE)
+
+  chamadoPorId String?
+  chamadoPor User? @relation("ChamadoPor", fields: [chamadoPorId] , references: [id])
+
+  finalizadoPorId String?
+  filanizadoPor User? @relation("FinalizadoPor", fields: [finalizadoPorId], references: [id])
+
+  chamadoEm DateTime?
+  finalizadoEm DateTime?
+}
