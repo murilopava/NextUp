@@ -1,4 +1,5 @@
 import "fastify";
+import "@fastify/jwt";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -6,5 +7,12 @@ declare module "fastify" {
       request: FastifyRequest,
       reply: FastifyReply,
     ) => Promise<void>;
+  }
+}
+
+declare module "@fastify/jwt" {
+  interface FastifyJWT {
+    payload: { id: string };
+    user: { id: string };
   }
 }

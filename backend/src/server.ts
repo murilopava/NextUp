@@ -3,6 +3,9 @@ import cors from "@fastify/cors";
 import jwt from "@fastify/jwt";
 import authenticatePlugin from "./plugins/authenticate";
 import { userRoutes } from "./routes/users";
+import { entriesRoutes } from "./routes/entries";
+import dotenv from "dotenv";
+dotenv.config();
 
 const app = Fastify({ logger: true });
 
@@ -15,6 +18,7 @@ app.register(jwt, {
 });
 app.register(authenticatePlugin);
 app.register(userRoutes);
+app.register(entriesRoutes);
 
 app.get("/health", async () => {
   return { status: "ok" };

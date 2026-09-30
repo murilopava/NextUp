@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { prisma } from "../lib/prisma";
+import { prisma } from "../src/lib/prisma";
 
 async function main() {
   const conferentes = [
@@ -9,12 +9,12 @@ async function main() {
       senha: process.env.SEED_SENHA_MURILO!,
     },
     {
-      nome: "ivanes",
+      nome: "Ivan",
       usuario: "ivan",
       senha: process.env.SEED_SENHA_CONFERENTE2!,
     },
     {
-      nome: "brunaldo",
+      nome: "Bruno",
       usuario: "bruno",
       senha: process.env.SEED_SENHA_CONFERENTE3!,
     },
