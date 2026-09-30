@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
+  "prisma": {
+    "seed": "tsc prisma/seed.ts"
+  },
   "scripts": {
     "dev": "npm run server.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
