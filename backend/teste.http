@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:3333
+
+### Login
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "usuario": "murilo",
+  "senha": "123123"
+}
+
+### Criar entry na fila (pública, sem token)
+# @name criarEntry
+POST {{baseUrl}}/entries
+Content-Type: application/json
+
+{
+  "fornecedor": "Jeprimar"
+}
+
+### Listar fila (autenticada)
+GET {{baseUrl}}/entries
+Authorization: Bearer {{login.response.body.token}}
+
+### Chamar entry
+PATCH {{baseUrl}}/entries/{{criarEntry.response.body.id}}/call
+Authorization: Bearer {{login.response.body.token}}
+
+### Finalizar entry (soma XP)
+PATCH {{baseUrl}}/entries/{{criarEntry.response.body.id}}/finish
+Authorization: Bearer {{login.response.body.token}}
+
+### Meus dados (confere XP após finalizar)
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{login.response.body.token}}
+
+### Ranking
+GET {{baseUrl}}/users/ranking
+Authorization: Bearer {{login.response.body.token}}

@@ -25,7 +25,7 @@ export async function finishEntry(id: string, userId: string) {
     where: { id },
     data: {
       status: "FINALIZADO",
-      filanizadoPorId: userId,
+      finalizadoPorId: userId,
       finalizadoEm: new Date(),
     },
   });
