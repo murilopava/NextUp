@@ -1,39 +1,25 @@
 import { FastifyInstance } from "fastify";
 import {
-  callEntry,
-  createEntry,
-  finishEntry,
-  listEntries,
-} from "../controllers/entriesController";
+  createEntryController,
+  listEntriesController,
+  callEntryController,
+  finishEntryController,
+} from "../controllers/entryController";
 
 export async function entriesRoutes(app: FastifyInstance) {
-  app.post<{ Body: { fornecedor: string } }>(
-    "/entries",
-    async (request, reply) => {
-      const { fornecedor } = request.body;
-      return createEntry(fornecedor);
-    },
-  );
+  app.post<{ Body: { fornecedor: string } }>("/entries", createEntryController);
 
-  app.get("/entries", { onRequest: [app.authenticate] }, () => {
-    return listEntries();
-  });
+  app.get("/entries", { onRequest: [app.authenticate] }, listEntriesController);
 
   app.patch<{ Params: { id: string } }>(
     "/entries/:id/call",
     { onRequest: [app.authenticate] },
-    (request, reply) => {
-      const { id } = request.params;
-      return callEntry(id, request.user.id);
-    },
+    callEntryController,
   );
 
   app.patch<{ Params: { id: string } }>(
     "/entries/:id/finish",
     { onRequest: [app.authenticate] },
-    (request) => {
-      const { id } = request.params;
-      return finishEntry(id, request.user.id);
-    },
+    finishEntryController,
   );
 }

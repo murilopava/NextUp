@@ -6,12 +6,20 @@ import authenticatePlugin from "./plugins/authenticate";
 import { userRoutes } from "./routes/users";
 import { entriesRoutes } from "./routes/entries";
 import { authRoutes } from "./routes/auth";
+import { AppError } from "./errors/appError";
 dotenv.config();
 
 const app = Fastify({ logger: true });
 
 app.register(cors, {
   origin: true,
+});
+
+app.setErrorHandler((error, request, reply) => {
+  if (error instanceof AppError) {
+    return reply.status(error.statusCode).send({ error: error.message });
+  }
+  return reply.send(error);
 });
 
 app.register(jwt, {

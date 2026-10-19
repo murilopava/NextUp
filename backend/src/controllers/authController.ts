@@ -1,26 +1,14 @@
-import { prisma } from "../lib/prisma";
-import { FastifyInstance } from "fastify";
-import bcrypt from "bcrypt";
+import { FastifyReply, FastifyRequest } from "fastify";
+import { validateCredentials } from "../services/authService";
 
-export async function login(
-  app: FastifyInstance,
-  usuario: string,
-  senha: string,
+type LoginBody = { Body: { usuario: string; senha: string } };
+
+export async function loginController(
+  request: FastifyRequest<LoginBody>,
+  reply: FastifyReply,
 ) {
-  const user = await prisma.user.findUnique({
-    where: { usuario },
-  });
-
-  if (!user) {
-    return { error: "Credenciais Inválidas" };
-  }
-
-  const senhaValida = await bcrypt.compare(senha, user.senha);
-
-  if (!senhaValida) {
-    return { error: "Credenciais Inválidas" };
-  }
-
-  const token = app.jwt.sign({ id: user.id });
+  const { usuario, senha } = request.body;
+  const user = await validateCredentials(usuario, senha);
+  const token = await reply.jwtSign({ id: user.id });
   return { token, nome: user.nome, xp: user.xp, nivel: user.nivel };
 }
