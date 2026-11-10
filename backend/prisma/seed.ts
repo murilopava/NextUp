@@ -9,13 +9,13 @@ async function main() {
       senha: process.env.SEED_SENHA_MURILO!,
     },
     {
-      nome: "Ivan",
-      usuario: "ivan",
+      nome: "Pedro",
+      usuario: "pedro",
       senha: process.env.SEED_SENHA_CONFERENTE2!,
     },
     {
-      nome: "Bruno",
-      usuario: "bruno",
+      nome: "Alison",
+      usuario: "alison",
       senha: process.env.SEED_SENHA_CONFERENTE3!,
     },
   ];
@@ -25,7 +25,7 @@ async function main() {
 
     await prisma.user.upsert({
       where: { usuario: c.usuario },
-      update: {},
+      update: { nome: c.nome, usuario: c.usuario },
       create: { nome: c.nome, usuario: c.usuario, senha: senhaHash },
     });
   }
