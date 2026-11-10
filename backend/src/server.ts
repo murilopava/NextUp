@@ -6,13 +6,14 @@ import authenticatePlugin from "./plugins/authenticate";
 import { userRoutes } from "./routes/users";
 import { entriesRoutes } from "./routes/entries";
 import { authRoutes } from "./routes/auth";
-import { AppError } from "./errors/appError";
+import { AppError } from "./errors/AppError";
 dotenv.config();
 
 const app = Fastify({ logger: true });
 
 app.register(cors, {
   origin: true,
+  methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
 });
 
 app.setErrorHandler((error, request, reply) => {
