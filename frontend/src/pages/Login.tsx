@@ -30,20 +30,31 @@ export default function Login() {
   }
 
   return (
-    <form onSubmit={entrar}>
+    <form
+      onSubmit={entrar}
+      className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 p-6"
+    >
+      <h1 className="text-2xl font-bold text-slate-900">NextUp</h1>
       <input
         placeholder="Usuário"
         value={usuario}
         onChange={(e) => setUsuario(e.target.value)}
+        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
       />
       <input
         type="password"
         placeholder="Senha"
         value={senha}
         onChange={(e) => setSenha(e.target.value)}
+        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
       />
-      <button type="submit">Entrar</button>
-      {erro && <p>{erro}</p>}
+      <button
+        type="submit"
+        className="rounded-xl bg-indigo-600 py-3 text-base font-semibold text-white"
+      >
+        Entrar
+      </button>
+      {erro && <p className="text-center text-sm text-red-600">{erro}</p>}
     </form>
   );
 }
