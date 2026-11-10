@@ -1,4 +1,4 @@
-import { prisma } from "../lib/prisma";
+import { prisma } from "../lib/prisma.js";
 
 export function insertEntry(fornecedor: string) {
   return prisma.queueEntry.create({ data: { fornecedor } });

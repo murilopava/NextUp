@@ -4,7 +4,7 @@ import {
   listEntriesController,
   callEntryController,
   finishEntryController,
-} from "../controllers/entryController";
+} from "../controllers/entryController.js";
 
 export async function entriesRoutes(app: FastifyInstance) {
   app.post<{ Body: { fornecedor: string } }>("/entries", createEntryController);

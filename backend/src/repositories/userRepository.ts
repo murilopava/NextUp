@@ -1,4 +1,4 @@
-import { prisma } from "../lib/prisma";
+import { prisma } from "../lib/prisma.js";
 
 export function findUserByUsuario(usuario: string) {
   return prisma.user.findUnique({ where: { usuario } });

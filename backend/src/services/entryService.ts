@@ -3,8 +3,8 @@ import {
   findActiveEntries,
   markAsCalled,
   markAsFinishedAndReward,
-} from "../repositories/entryRepository";
-import { AppError } from "../errors/appError";
+} from "../repositories/entryRepository.js";
+import { AppError } from "../errors/AppError.js";
 
 const XP_POR_CONFERENCIA: number = 10;
 

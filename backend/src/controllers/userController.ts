@@ -1,5 +1,5 @@
 import { FastifyRequest } from "fastify";
-import { getProfile, getRanking } from "../services/userService";
+import { getProfile, getRanking } from "../services/userService.js";
 
 export function meController(request: FastifyRequest) {
   return getProfile(request.user.id);

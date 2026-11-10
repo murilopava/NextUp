@@ -4,7 +4,7 @@ import {
   listEntries,
   callEntry,
   finishEntry,
-} from "../services/entryService";
+} from "../services/entryService.js";
 
 type IdParams = { Params: { id: string } };
 

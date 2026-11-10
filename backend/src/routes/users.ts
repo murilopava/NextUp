@@ -1,5 +1,8 @@
 import { FastifyInstance } from "fastify";
-import { meController, rankingController } from "../controllers/userController";
+import {
+  meController,
+  rankingController,
+} from "../controllers/userController.js";
 
 export async function userRoutes(app: FastifyInstance) {
   app.get("/users/me", { onRequest: [app.authenticate] }, meController);

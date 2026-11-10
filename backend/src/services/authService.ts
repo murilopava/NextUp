@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
-import { findUserByUsuario } from "../repositories/userRepository";
-import { AppError } from "../errors/appError";
+import { findUserByUsuario } from "../repositories/userRepository.js";
+import { AppError } from "../errors/AppError.js";
 
 export async function validateCredentials(usuario: string, senha: string) {
   const user = await findUserByUsuario(usuario);

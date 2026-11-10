@@ -1,5 +1,5 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { validateCredentials } from "../services/authService";
+import { validateCredentials } from "../services/authService.js";
 
 type LoginBody = { Body: { usuario: string; senha: string } };
 

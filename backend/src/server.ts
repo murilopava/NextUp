@@ -2,11 +2,11 @@ import dotenv from "dotenv";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import jwt from "@fastify/jwt";
-import authenticatePlugin from "./plugins/authenticate";
-import { userRoutes } from "./routes/users";
-import { entriesRoutes } from "./routes/entries";
-import { authRoutes } from "./routes/auth";
-import { AppError } from "./errors/AppError";
+import authenticatePlugin from "./plugins/authenticate.js";
+import { userRoutes } from "./routes/users.js";
+import { entriesRoutes } from "./routes/entries.js";
+import { authRoutes } from "./routes/auth.js";
+import { AppError } from "./errors/AppError.js";
 dotenv.config();
 
 const app = Fastify({ logger: true });
@@ -16,7 +16,7 @@ app.register(cors, {
   methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
 });
 
-app.setErrorHandler((error, request, reply) => {
+app.setErrorHandler((error: Error, request, reply) => {
   if (error instanceof AppError) {
     return reply.status(error.statusCode).send({ error: error.message });
   }
