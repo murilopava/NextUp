@@ -1,7 +1,6 @@
 import { findUserById, findRanking } from "../repositories/userRepository.js";
 import { AppError } from "../errors/AppError.js";
 import { calcLevel } from "../utils/level.js";
-import { User } from "../generated/prisma/client.js";
 
 export async function getProfile(id: string) {
   const user = await findUserById(id);
@@ -11,5 +10,5 @@ export async function getProfile(id: string) {
 
 export async function getRanking() {
   const users = await findRanking();
-  return users.map((u: User) => ({ ...u, nivel: calcLevel(u.xp) }));
+  return users.map((u) => ({ ...u, nivel: calcLevel(u.xp) }));
 }
